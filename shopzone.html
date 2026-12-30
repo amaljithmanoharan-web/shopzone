@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopzone - Smart Shopping</title>
+    <link rel="stylesheet" href="shopzone.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="logo" href="#" aria-label="Shopzone home">
+            shop<span>Zone</span>
+        </a>
+
+        <label class="search" for="searchInput">
+            <span class="search-icon" aria-hidden="true">&#128269;</span>
+            <input type="search" id="searchInput" placeholder="Search products..." autocomplete="off">
+        </label>
+
+        <div class="header-actions">
+            <button class="icon-button" type="button" id="modeBtn" aria-label="Switch to dark mode" title="Change theme">
+                <span id="modeIcon" aria-hidden="true">&#9790;</span>
+            </button>
+            <button class="cart-button" type="button" id="cartBtn" aria-label="Open shopping cart">
+                <span aria-hidden="true">&#128722;</span>
+                <span class="cart-label">Cart</span>
+                <span id="cartCount" class="cart-count">0</span>
+            </button>
+        </div>
+    </header>
+
+    <nav class="categories" id="categories" aria-label="Product categories">
+        <button class="category active" type="button" data-category="all">All</button>
+        <button class="category" type="button" data-category="fashion">Fashion</button>
+        <button class="category" type="button" data-category="mobiles">Mobiles</button>
+        <button class="category" type="button" data-category="electronics">Electronics</button>
+        <button class="category" type="button" data-category="beauty">Beauty</button>
+        <button class="category" type="button" data-category="home">Home</button>
+        <button class="category" type="button" data-category="footwear">Footwear</button>
+        <button class="category" type="button" data-category="sports">Sports</button>
+        <button class="category" type="button" data-category="books">Books</button>
+        <button class="category" type="button" data-category="toys">Toys</button>
+        <button class="category" type="button" data-category="groceries">Groceries</button>
+    </nav>
+
+    <main>
+        <section class="banner" aria-label="Current promotion">
+            <div class="banner-copy">
+                <p class="eyebrow">Limited-time offer</p>
+                <h1>Big shopping days!</h1>
+                <p>Fresh deals on everything you love.</p>
+                <a href="#products" class="banner-button">Shop now</a>
+            </div>
+            <div class="banner-art" aria-hidden="true">
+                <span>UP TO</span>
+                <strong>50%</strong>
+                <small>OFF</small>
+            </div>
+        </section>
+
+        <section class="offers-section" aria-labelledby="offersTitle">
+            <div class="offers-heading">
+                <div>
+                    <p class="section-kicker">Handpicked for you</p>
+                    <h2 id="offersTitle">Offers & popular picks</h2>
+                </div>
+                <div class="offer-controls">
+                    <button class="offer-scroll-button" id="offersPrev" type="button" aria-label="Scroll offers left">&larr;</button>
+                    <button class="offer-scroll-button" id="offersNext" type="button" aria-label="Scroll offers right">&rarr;</button>
+                </div>
+            </div>
+            <div class="offer-track" id="offerTrack" aria-label="Scroll through featured offers"></div>
+        </section>
+
+        <section class="products-section" id="products">
+            <div class="section-heading">
+                <div>
+                    <p class="section-kicker">Discover our favorites</p>
+                    <h2 id="sectionTitle">Featured products</h2>
+                </div>
+                <p id="resultsCount" class="results-count"></p>
+            </div>
+            <div class="product-grid" id="productGrid"></div>
+            <p class="empty-state" id="emptyState" hidden>No products match your search.</p>
+        </section>
+    </main>
+
+    <div class="cart-overlay" id="cartOverlay" hidden></div>
+    <aside class="cart-panel" id="cartPanel" aria-label="Shopping cart" aria-hidden="true">
+        <div class="cart-header">
+            <div>
+                <p class="section-kicker">Your selection</p>
+                <h2>Shopping cart</h2>
+            </div>
+            <button class="close-button" type="button" id="closeCart" aria-label="Close cart">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Subtotal</span>
+                <strong id="cartTotal">&#8377;0</strong>
+            </div>
+            <button class="checkout-button" type="button" id="checkoutBtn">Checkout</button>
+        </div>
+    </aside>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="shopzone.js"></script>
+</body>
+</html>
